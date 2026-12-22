@@ -21,10 +21,11 @@ plainly what it depended on.
 from __future__ import annotations
 
 import re
+from dataclasses import replace
 
 import numpy as np
 
-from .chunking import Chunk, _BaseChunker, body_text, split_sentences
+from .chunking import Chunk, _BaseChunker, body_text, canonical_source, split_sentences
 from .corpus import Record, normalise_text
 from .exceptions import ConfigurationError
 
@@ -140,6 +141,7 @@ class RecursiveCharacterChunker(_BaseChunker):
     def split(self, record: Record) -> list[Chunk]:
         text = body_text(record)
         pieces = self._split(text, self.separators)
+        spans = self._spans(record, text, pieces)
 
         if self.overlap and len(pieces) > 1:
             overlapped = [pieces[0]]
@@ -148,7 +150,35 @@ class RecursiveCharacterChunker(_BaseChunker):
                 overlapped.append(normalise_text(f"{tail} {current}"))
             pieces = overlapped
 
-        return self._emit(record, [("unknown", piece) for piece in pieces])
+        chunks = self._emit(record, [("unknown", piece) for piece in pieces])
+        return [
+            replace(chunk, start=spans[chunk.ordinal][0], end=spans[chunk.ordinal][1])
+            for chunk in chunks
+        ]
+
+    def _spans(self, record: Record, text: str, pieces: list[str]) -> list[tuple[int, int]]:
+        """Source offsets of each piece, extended back over the overlap.
+
+        The split drops the separator and the overlap is joined with a space,
+        so an overlapped chunk is not a substring of the source and cannot be
+        found by a text search. Release 1.0.0 left such chunks unlocated, which
+        made every span agreement with this chunker 0.
+        """
+        base = len(canonical_source(record)) - len(text)
+        spans, cursor = [], 0
+        for index, piece in enumerate(pieces):
+            position = text.find(piece, cursor)
+            if position < 0:  # pragma: no cover - pieces are substrings by construction
+                spans.append((-1, -1))
+                continue
+            end = position + len(piece)
+            start = position
+            if index and self.overlap:
+                previous_end = spans[-1][1] - base
+                start = max(0, previous_end - min(self.overlap, len(pieces[index - 1])))
+            spans.append((base + start, base + end))
+            cursor = end
+        return spans
 
 
 class SlidingSentenceChunker(_BaseChunker):

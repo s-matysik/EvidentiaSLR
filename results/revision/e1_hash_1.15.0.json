@@ -1,0 +1,314 @@
+[
+ {
+  "esf": [
+   0.8485,
+   0.8088,
+   0.8868
+  ],
+  "ess": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "set_identical": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "order_identical": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "rbo_builds": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "rbo_exact": [
+   0.9146,
+   0.8731,
+   0.9502
+  ],
+  "worst_query_esf": 0.45,
+  "worst_query_ess": 1.0,
+  "name": "t1_seed-attr_vary",
+  "faiss": "1.15.0",
+  "encoder": "hash",
+  "builds": 10,
+  "distinct_graphs": 1
+ },
+ {
+  "esf": [
+   0.8338,
+   0.7838,
+   0.8809
+  ],
+  "ess": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "set_identical": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "order_identical": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "rbo_builds": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "rbo_exact": [
+   0.8846,
+   0.8282,
+   0.931
+  ],
+  "worst_query_esf": 0.35,
+  "worst_query_ess": 1.0,
+  "name": "t1_seed-obj_fixed",
+  "faiss": "1.15.0",
+  "encoder": "hash",
+  "builds": 10,
+  "distinct_graphs": 1
+ },
+ {
+  "esf": [
+   0.8362,
+   0.7906,
+   0.8784
+  ],
+  "ess": [
+   0.9074,
+   0.8786,
+   0.934
+  ],
+  "set_identical": [
+   0.4333,
+   0.3314,
+   0.5399
+  ],
+  "order_identical": [
+   0.4333,
+   0.3314,
+   0.5399
+  ],
+  "rbo_builds": [
+   0.9585,
+   0.9377,
+   0.9769
+  ],
+  "rbo_exact": [
+   0.9169,
+   0.8849,
+   0.9471
+  ],
+  "worst_query_esf": 0.41,
+  "worst_query_ess": 0.6532,
+  "name": "t8_seed-obj_fixed",
+  "faiss": "1.15.0",
+  "encoder": "hash",
+  "builds": 10,
+  "distinct_graphs": 10
+ },
+ {
+  "esf": [
+   0.8397,
+   0.8009,
+   0.8775
+  ],
+  "ess": [
+   0.7742,
+   0.7248,
+   0.8184
+  ],
+  "set_identical": [
+   0.1542,
+   0.0654,
+   0.2654
+  ],
+  "order_identical": [
+   0.1542,
+   0.0654,
+   0.2654
+  ],
+  "rbo_builds": [
+   0.8884,
+   0.8515,
+   0.9215
+  ],
+  "rbo_exact": [
+   0.8913,
+   0.8529,
+   0.9267
+  ],
+  "worst_query_esf": 0.485,
+  "worst_query_ess": 0.3558,
+  "name": "t1_seed-obj_vary",
+  "faiss": "1.15.0",
+  "encoder": "hash",
+  "builds": 10,
+  "distinct_graphs": 10
+ },
+ {
+  "esf": [
+   0.8446,
+   0.8073,
+   0.88
+  ],
+  "ess": [
+   0.7774,
+   0.7293,
+   0.8222
+  ],
+  "set_identical": [
+   0.1458,
+   0.0588,
+   0.2536
+  ],
+  "order_identical": [
+   0.1458,
+   0.0588,
+   0.2536
+  ],
+  "rbo_builds": [
+   0.8891,
+   0.854,
+   0.9218
+  ],
+  "rbo_exact": [
+   0.8986,
+   0.8646,
+   0.9291
+  ],
+  "worst_query_esf": 0.525,
+  "worst_query_ess": 0.3943,
+  "name": "t1_seed-fixed_order-vary",
+  "faiss": "1.15.0",
+  "encoder": "hash",
+  "builds": 10,
+  "distinct_graphs": 10
+ },
+ {
+  "esf": [
+   0.8379,
+   0.7966,
+   0.8787
+  ],
+  "ess": [
+   0.9237,
+   0.8946,
+   0.9507
+  ],
+  "set_identical": [
+   0.5614,
+   0.4595,
+   0.6667
+  ],
+  "order_identical": [
+   0.5614,
+   0.4595,
+   0.6667
+  ],
+  "rbo_builds": [
+   0.9695,
+   0.9504,
+   0.9846
+  ],
+  "rbo_exact": [
+   0.9027,
+   0.8629,
+   0.9399
+  ],
+  "worst_query_esf": 0.585,
+  "worst_query_ess": 0.7058,
+  "name": "t2_seed-obj_fixed",
+  "faiss": "1.15.0",
+  "encoder": "hash",
+  "builds": 10,
+  "distinct_graphs": 10
+ },
+ {
+  "esf": [
+   0.8318,
+   0.7873,
+   0.8731
+  ],
+  "ess": [
+   0.8634,
+   0.8222,
+   0.9014
+  ],
+  "set_identical": [
+   0.2915,
+   0.2007,
+   0.3922
+  ],
+  "order_identical": [
+   0.2915,
+   0.2007,
+   0.3922
+  ],
+  "rbo_builds": [
+   0.9382,
+   0.9107,
+   0.9629
+  ],
+  "rbo_exact": [
+   0.9009,
+   0.8655,
+   0.9326
+  ],
+  "worst_query_esf": 0.415,
+  "worst_query_ess": 0.4993,
+  "name": "t4_seed-obj_fixed",
+  "faiss": "1.15.0",
+  "encoder": "hash",
+  "builds": 10,
+  "distinct_graphs": 10
+ },
+ {
+  "esf": [
+   0.8371,
+   0.7982,
+   0.8746
+  ],
+  "ess": [
+   0.7651,
+   0.7183,
+   0.81
+  ],
+  "set_identical": [
+   0.1196,
+   0.0431,
+   0.2209
+  ],
+  "order_identical": [
+   0.1196,
+   0.0431,
+   0.2209
+  ],
+  "rbo_builds": [
+   0.8813,
+   0.8469,
+   0.9129
+  ],
+  "rbo_exact": [
+   0.8922,
+   0.8576,
+   0.9241
+  ],
+  "worst_query_esf": 0.44,
+  "worst_query_ess": 0.3496,
+  "name": "t8_seed-obj_vary",
+  "faiss": "1.15.0",
+  "encoder": "hash",
+  "builds": 10,
+  "distinct_graphs": 10
+ }
+]

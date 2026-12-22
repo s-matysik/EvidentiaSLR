@@ -1,6 +1,6 @@
 {
  "_comment": "Scale study on the real 74-article corpus, chunked finely to 10,818 chunks. 34 methodological queries, ten build seeds per approximate backend.",
- "corpus": "/Users/sebastianmatysik/!!!Evidentia softwarex/data/corpus60.jsonl",
+ "corpus": "data/corpus60.jsonl",
  "corpus_sizes": [
   74
  ],

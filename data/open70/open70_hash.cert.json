@@ -1,0 +1,54 @@
+{
+  "corpus": {
+    "hash": "7eb267b26928d1effb30888e2f815a8a5a499316904962d3cdb506f40435293e",
+    "size": 70
+  },
+  "created_at": "2026-12-22T21:54:25.345340+00:00",
+  "determinism": {
+    "score_precision": 9,
+    "seed": 42,
+    "single_thread": true,
+    "vector_precision": 6
+  },
+  "environment": {
+    "machine": "x86_64",
+    "platform": "Linux-6.18.44-fc-v4990-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "versions": {
+      "faiss": "1.16.1",
+      "numpy": "2.5.5",
+      "python": "3.13.18",
+      "sentence_transformers": "6.3.0",
+      "torch": "2.16.0+cu132",
+      "transformers": "5.27.1"
+    }
+  },
+  "evidence": {
+    "chunk_ids": [
+      "d2fdf4591525c2075364",
+      "a620452fd96a20c71e86",
+      "fd5c7ee0298f8209f437",
+      "f7d228c27bce7984bf28",
+      "a64c340a395c9fba5635",
+      "1f84e735bab3e4da7b3c",
+      "ff5b581d632461d9ee31",
+      "73a9206257584d8d448a",
+      "8c6d1673b0ecf5863984",
+      "dcd8c34e41ccc9083798"
+    ],
+    "digest": "4a2bf73add1a8eec842befc7683539af9812484cabff263eafc56ae4092fae12"
+  },
+  "k": 10,
+  "mode": "hybrid",
+  "notes": {},
+  "pipeline": {
+    "chunker": "tei-section/v1(max_words=180,keep=methods)",
+    "embedder": "hash/v1(dim=384,ngram=4,prec=6,norm=l2)",
+    "index": "flat/v1(metric=cosine,prec=9,exact=true)"
+  },
+  "query": "what methods and sample size were used",
+  "schema": "evidentia-certificate/1",
+  "section_filter": [
+    "methods"
+  ]
+}

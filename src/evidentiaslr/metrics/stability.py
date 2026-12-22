@@ -28,6 +28,7 @@ class StabilityResult:
     mean_rbo: float
     n_runs: int
     identical_fraction: float
+    set_identical_fraction: float
     core: list[str]
     volatile: list[str]
 
@@ -38,6 +39,7 @@ class StabilityResult:
             "mean_rbo": self.mean_rbo,
             "n_runs": self.n_runs,
             "identical_fraction": self.identical_fraction,
+            "set_identical_fraction": self.set_identical_fraction,
             "n_core": len(self.core),
             "n_volatile": len(self.volatile),
         }
@@ -50,7 +52,8 @@ def evidence_set_stability(runs: Sequence[Sequence[str]], p: float = 0.9) -> Sta
     returned by some but not all. The volatile set is the concrete answer to
     "which evidence would a replication have missed", and `identical_fraction`
     is the strictest reading: the share of run pairs that agree bit for bit,
-    order included.
+    order included. `set_identical_fraction` ignores order: a pair that only
+    swaps two ranks counts here and not there.
     """
     if len(runs) < 2:
         raise ConfigurationError("stability requires at least two runs")
@@ -61,6 +64,7 @@ def evidence_set_stability(runs: Sequence[Sequence[str]], p: float = 0.9) -> Sta
         rbos.append(rank_biased_overlap(a, b, p=p))
 
     identical = sum(1 for a, b in itertools.combinations(runs, 2) if list(a) == list(b))
+    set_identical = sum(1 for a, b in itertools.combinations(runs, 2) if set(a) == set(b))
     n_pairs = len(jaccards)
 
     sets = [set(run) for run in runs]
@@ -73,6 +77,7 @@ def evidence_set_stability(runs: Sequence[Sequence[str]], p: float = 0.9) -> Sta
         mean_rbo=float(np.mean(rbos)),
         n_runs=len(runs),
         identical_fraction=identical / n_pairs if n_pairs else 1.0,
+        set_identical_fraction=set_identical / n_pairs if n_pairs else 1.0,
         core=sorted(core),
         volatile=sorted(union - core),
     )

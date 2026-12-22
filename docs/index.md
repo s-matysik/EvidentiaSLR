@@ -3,13 +3,12 @@
 Reproducible retrieval for literature analysis.
 
 Vector databases are treated as neutral plumbing in retrieval-augmented review
-work. They are not. HNSW draws node levels at random and builds a different
-graph on every run; IVF-PQ trains its codebooks from a random initialisation
-and quantises lossily; `ef_search` changes the answer on a fixed index; and the
-same encoder on CPU and GPU disagrees in the low-order bits, which is enough to
-swap two near-tied documents. The consequence is that the same corpus and the
-same question can produce a different evidence set, and therefore a different
-conclusion, on a second run.
+work. They are not. An HNSW graph depends on the seed, on the order of the
+input and, before FAISS 1.15.1, on thread scheduling; IVF-PQ trains its
+codebooks from a random initialisation and quantises lossily; `ef_search`
+changes the answer on a fixed index. The same corpus and the same question can
+therefore produce a different evidence set on a second run, unless these
+settings are fixed and recorded.
 
 EvidentiaSLR makes that effect measurable and makes a given run verifiable.
 
@@ -21,10 +20,10 @@ EvidentiaSLR makes that effect measurable and makes a given run verifiable.
 | Evidence Set Stability (ESS) | Do two builds of the *same* configuration agree? | repeated builds |
 | Synthesis Divergence (SD) | Do the conclusions change? | claims grounded under each set |
 
-ESF and ESS move independently: an index can be stably wrong or unstably right,
-and only the second breaks reproducibility. SD closes the chain from index
-approximation to scientific conclusion, which is the part nobody currently
-reports.
+ESF and ESS rise and fall together in our measurements. The gap that matters is
+between the mean overlap of two builds and the share of builds that return the
+identical set. SD is a proof of concept: it counts claims whose grounding label
+changes and is not a judgement of the scientific conclusion.
 
 Span agreement exists because chunk identifiers hash the chunker spec, so two
 chunkers produce incomparable objects by construction. Character offsets into
@@ -59,7 +58,7 @@ as an object with an identity, because in a systematic review the retrieved
 set is part of the audit trail, and a set that varies across rebuilds is a
 methods section that cannot be replicated.
 
-## Chunking is the larger axis
+## Chunking as a second axis
 
 An approximate index selects among pre-cut pieces. A chunker decides what the
 pieces *are*, upstream of retrieval, so a moved boundary changes the text of
@@ -79,9 +78,9 @@ moves the evidence set further.
 ## Install
 
 ```bash
-pip install evidentiaslr                # core, numpy only
-pip install "evidentiaslr[faiss,sbert]" # real encoders and ANN backends
-pip install "evidentiaslr[all]"         # every backend and the HTTP service
+pip install "evidentiaslr @ git+https://github.com/s-matysik/EvidentiaSLR"                # core, numpy only
+pip install "evidentiaslr[faiss,sbert] @ git+https://github.com/s-matysik/EvidentiaSLR" # real encoders and ANN backends
+pip install "evidentiaslr[all] @ git+https://github.com/s-matysik/EvidentiaSLR"         # every backend and the HTTP service
 ```
 
 ## Use
@@ -178,7 +177,7 @@ re-running it is not really reproducible. Keep the cache with the corpus and
 the ingestion replays with neither the PDFs nor GROBID:
 
 ```bash
-evidentia ingest-tei .evidentia-cache/tei --out corpus.jsonl
+evidentiaslr ingest-tei .evidentia-cache/tei --out corpus.jsonl
 ```
 
 For a quick look without standing up a container, `--engine local` uses
@@ -190,7 +189,7 @@ anything depending on section filtering will silently degrade.
 ```bash
 evidentiaslr import      scopus.csv --out corpus.jsonl
 evidentiaslr ingest-pdf  data/pdf   --out corpus.jsonl --metadata scopus.csv
-evidentia ingest-tei  .evidentia-cache/tei --out corpus.jsonl
+evidentiaslr ingest-tei  .evidentia-cache/tei --out corpus.jsonl
 evidentiaslr sections  --corpus corpus.jsonl
 evidentiaslr hash      --corpus corpus.jsonl
 evidentiaslr retrieve  --corpus corpus.jsonl --query "..." -k 20 --cert cert.json
@@ -302,8 +301,8 @@ interpreter with `make test PYTHON=/opt/homebrew/bin/python3.12`.
 
 Seeds, BLAS thread counts and hash randomisation are pinned by `enforce()`.
 Embedding vectors are quantised to a fixed decimal grid before indexing, which
-removes CPU/GPU divergence at a cost far below the semantic resolution of any
-encoder. Score ties break on chunk identifier, never on insertion order.
+reduces low-order numerical differences between machines but cannot remove them
+at a rounding boundary. CPU against GPU has not been tested. Score ties break on chunk identifier, never on insertion order.
 
 CI runs `scripts/determinism_check.py` on Linux, macOS and Windows and fails on
 a digest mismatch.

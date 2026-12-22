@@ -4,6 +4,7 @@ import json
 
 from evidentiaslr import FlatIndex, HashEmbedder, Retriever, issue, verify
 from evidentiaslr.certificate import evidence_digest
+from evidentiaslr.determinism import DeterminismConfig
 
 
 def evidence_for(corpus, dimension=128, query="transformer models clinical text", k=10):
@@ -64,3 +65,34 @@ def test_certificate_flags_reordering_separately_from_membership(corpus_factory)
     assert not result.ok
     assert result.detail["evidence.digest"]["reordered_only"] is True
     assert result.detail["evidence.digest"]["missing"] == []
+    assert result.level == "set"
+    assert result.agreement["jaccard"] == 1.0
+    assert result.agreement["rbo"] < 1.0
+
+
+def test_verification_names_filter_determinism_and_edited_records(corpus_factory):
+    corpus = corpus_factory(20)
+    evidence = evidence_for(corpus, k=5)
+    certificate = issue(evidence, corpus_size=len(corpus)).as_dict()
+
+    changed = json.loads(json.dumps(certificate))
+    changed["section_filter"] = ["methods"]
+    assert verify(changed, evidence).mismatches == ["section_filter"]
+
+    other = DeterminismConfig(vector_precision=4)
+    assert verify(certificate, evidence, determinism=other).mismatches == ["determinism"]
+
+    edited = json.loads(json.dumps(certificate))
+    edited["evidence"]["chunk_ids"].reverse()
+    assert "certificate.integrity" in verify(edited, evidence).mismatches
+
+
+def test_library_drift_is_a_warning_and_not_a_rejection(corpus_factory):
+    corpus = corpus_factory(20)
+    evidence = evidence_for(corpus, k=5)
+    certificate = issue(evidence, corpus_size=len(corpus)).as_dict()
+    certificate["environment"]["versions"]["numpy"] = "0.0.1"
+
+    result = verify(certificate, evidence, corpus_size=len(corpus))
+    assert result.ok
+    assert result.warnings == ["environment.versions.numpy"]

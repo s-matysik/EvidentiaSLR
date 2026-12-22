@@ -57,7 +57,7 @@ grobid-stop:
 	docker compose -f docker/docker-compose.grobid.yml down
 
 ingest: check-python
-	$(PYTHON) -m evidentia.cli ingest-pdf data/pdf --out data/corpus.jsonl
+	$(PYTHON) -m evidentiaslr.cli ingest-pdf data/pdf --out data/corpus.jsonl
 
 test: check-python
 	$(PY) pytest -m "not integration"
@@ -101,7 +101,7 @@ bench: demo-corpus
 	$(PYTHON) benchmarks/run_experiment.py --config benchmarks/configs/smoke.json --out results/smoke.jsonl
 
 serve: check-python
-	$(PY) uvicorn evidentia.service:app --host 0.0.0.0 --port 8000
+	$(PY) uvicorn evidentiaslr.service:app --host 0.0.0.0 --port 8000
 
 # Deliberately does NOT touch data/ - that is where the user's PDFs and
 # corpora live, and a build target must never delete inputs.

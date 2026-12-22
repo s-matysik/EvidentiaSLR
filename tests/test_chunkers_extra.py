@@ -330,3 +330,18 @@ def test_build_chunker_leaves_pure_chunkers_alone():
     from evidentiaslr.chunking import build_chunker
 
     assert build_chunker("sentence", max_words=50).spec.startswith("sentence/")
+
+
+def test_recursive_chunks_with_overlap_are_located(sectioned_corpus):
+    """Regression for 1.0.0, where overlapped chunks had no offsets.
+
+    Every span agreement with this chunker was therefore 0, which read as
+    disagreement and was a missing measurement.
+    """
+    chunker = RecursiveCharacterChunker(chunk_size=200, overlap=50)
+    sources = {record.record_id: canonical_source(record) for record in sectioned_corpus}
+    chunks = chunker.chunk_corpus(sectioned_corpus)
+    assert chunks and all(chunk.located for chunk in chunks)
+    for chunk in chunks:
+        source = sources[chunk.record_id][chunk.start : chunk.end]
+        assert source.split()[-1] == chunk.text.split()[-1]

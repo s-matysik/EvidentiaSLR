@@ -21,7 +21,7 @@ try:
 
     __version__ = _pkg_version("evidentiaslr")
 except Exception:  # pragma: no cover - source tree without installation
-    __version__ = "1.0.0"
+    __version__ = "1.1.0"
 
 from .certificate import Certificate, issue, verify
 from .chunking import (
