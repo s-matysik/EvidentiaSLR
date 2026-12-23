@@ -1,0 +1,314 @@
+[
+ {
+  "esf": [
+   0.975,
+   0.9588,
+   0.9882
+  ],
+  "ess": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "set_identical": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "order_identical": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "rbo_builds": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "rbo_exact": [
+   0.9844,
+   0.9633,
+   0.9978
+  ],
+  "worst_query_esf": 0.85,
+  "worst_query_ess": 1.0,
+  "name": "t1_seed-attr_vary",
+  "faiss": "1.16.1",
+  "encoder": "sbert",
+  "builds": 10,
+  "distinct_graphs": 1
+ },
+ {
+  "esf": [
+   0.9853,
+   0.975,
+   0.9941
+  ],
+  "ess": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "set_identical": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "order_identical": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "rbo_builds": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "rbo_exact": [
+   0.9954,
+   0.9908,
+   0.999
+  ],
+  "worst_query_esf": 0.9,
+  "worst_query_ess": 1.0,
+  "name": "t1_seed-obj_fixed",
+  "faiss": "1.16.1",
+  "encoder": "sbert",
+  "builds": 10,
+  "distinct_graphs": 1
+ },
+ {
+  "esf": [
+   0.9853,
+   0.975,
+   0.9941
+  ],
+  "ess": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "set_identical": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "order_identical": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "rbo_builds": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "rbo_exact": [
+   0.9954,
+   0.9908,
+   0.999
+  ],
+  "worst_query_esf": 0.9,
+  "worst_query_ess": 1.0,
+  "name": "t8_seed-obj_fixed",
+  "faiss": "1.16.1",
+  "encoder": "sbert",
+  "builds": 10,
+  "distinct_graphs": 1
+ },
+ {
+  "esf": [
+   0.9793,
+   0.9681,
+   0.9888
+  ],
+  "ess": [
+   0.9561,
+   0.937,
+   0.9727
+  ],
+  "set_identical": [
+   0.6549,
+   0.5373,
+   0.7719
+  ],
+  "order_identical": [
+   0.6549,
+   0.5373,
+   0.7719
+  ],
+  "rbo_builds": [
+   0.9866,
+   0.978,
+   0.9934
+  ],
+  "rbo_exact": [
+   0.9902,
+   0.9848,
+   0.9951
+  ],
+  "worst_query_esf": 0.865,
+  "worst_query_ess": 0.787,
+  "name": "t1_seed-obj_vary",
+  "faiss": "1.16.1",
+  "encoder": "sbert",
+  "builds": 10,
+  "distinct_graphs": 10
+ },
+ {
+  "esf": [
+   0.9774,
+   0.9672,
+   0.9868
+  ],
+  "ess": [
+   0.9543,
+   0.9363,
+   0.9709
+  ],
+  "set_identical": [
+   0.6431,
+   0.532,
+   0.7588
+  ],
+  "order_identical": [
+   0.6431,
+   0.532,
+   0.7588
+  ],
+  "rbo_builds": [
+   0.9847,
+   0.9751,
+   0.9929
+  ],
+  "rbo_exact": [
+   0.9883,
+   0.9822,
+   0.9938
+  ],
+  "worst_query_esf": 0.885,
+  "worst_query_ess": 0.8208,
+  "name": "t1_seed-fixed_order-vary",
+  "faiss": "1.16.1",
+  "encoder": "sbert",
+  "builds": 10,
+  "distinct_graphs": 10
+ },
+ {
+  "esf": [
+   0.9853,
+   0.975,
+   0.9941
+  ],
+  "ess": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "set_identical": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "order_identical": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "rbo_builds": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "rbo_exact": [
+   0.9954,
+   0.9908,
+   0.999
+  ],
+  "worst_query_esf": 0.9,
+  "worst_query_ess": 1.0,
+  "name": "t2_seed-obj_fixed",
+  "faiss": "1.16.1",
+  "encoder": "sbert",
+  "builds": 10,
+  "distinct_graphs": 1
+ },
+ {
+  "esf": [
+   0.9853,
+   0.975,
+   0.9941
+  ],
+  "ess": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "set_identical": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "order_identical": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "rbo_builds": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "rbo_exact": [
+   0.9954,
+   0.9908,
+   0.999
+  ],
+  "worst_query_esf": 0.9,
+  "worst_query_ess": 1.0,
+  "name": "t4_seed-obj_fixed",
+  "faiss": "1.16.1",
+  "encoder": "sbert",
+  "builds": 10,
+  "distinct_graphs": 1
+ },
+ {
+  "esf": [
+   0.9793,
+   0.9681,
+   0.9888
+  ],
+  "ess": [
+   0.9561,
+   0.937,
+   0.9727
+  ],
+  "set_identical": [
+   0.6549,
+   0.5373,
+   0.7719
+  ],
+  "order_identical": [
+   0.6549,
+   0.5373,
+   0.7719
+  ],
+  "rbo_builds": [
+   0.9866,
+   0.978,
+   0.9934
+  ],
+  "rbo_exact": [
+   0.9902,
+   0.9848,
+   0.9951
+  ],
+  "worst_query_esf": 0.865,
+  "worst_query_ess": 0.787,
+  "name": "t8_seed-obj_vary",
+  "faiss": "1.16.1",
+  "encoder": "sbert",
+  "builds": 10,
+  "distinct_graphs": 10
+ }
+]

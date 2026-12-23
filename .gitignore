@@ -15,3 +15,4 @@ dist/
 ._*
 data/*.jsonl
 data/pdf/
+!data/open70/*.jsonl

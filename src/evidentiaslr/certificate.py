@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from .determinism import DeterminismConfig
+from .metrics.agreement import jaccard, rank_biased_overlap
 
 if TYPE_CHECKING:  # pragma: no cover
     from .retrieve import EvidenceSet
@@ -136,13 +137,42 @@ class VerificationResult:
     ok: bool
     mismatches: list[str]
     detail: dict = field(default_factory=dict)
+    warnings: list[str] = field(default_factory=list)
+    level: str = "failed"
+    agreement: dict = field(default_factory=dict)
 
     def as_dict(self) -> dict:
-        return {"ok": self.ok, "mismatches": self.mismatches, "detail": self.detail}
+        return {
+            "ok": self.ok,
+            "level": self.level,
+            "mismatches": self.mismatches,
+            "warnings": self.warnings,
+            "agreement": self.agreement,
+            "detail": self.detail,
+        }
 
 
-def verify(certificate: dict, evidence: EvidenceSet, corpus_size: int | None = None) -> VerificationResult:
-    """Compare a fresh run against a stored certificate, component by component."""
+def verify(
+    certificate: dict,
+    evidence: EvidenceSet,
+    corpus_size: int | None = None,
+    determinism: DeterminismConfig | None = None,
+    environment: dict | None = None,
+) -> VerificationResult:
+    """Compare a fresh run against a stored certificate, component by component.
+
+    `ok` keeps its strict meaning: every compared field matches and the
+    evidence digest, which is order-sensitive, is identical. `level` grades
+    the evidence alone: "exact" (same chunks, same order), "set" (same chunks,
+    different order) or "failed". `agreement` gives Jaccard and rank-biased
+    overlap, so a rejected run also reports how far off it was.
+
+    A changed library version, platform or machine is listed in `warnings`,
+    not in `mismatches`: it is a possible cause of drift, not drift.
+
+    The certificate is neither signed nor tamper-evident. Verification shows
+    that a record can be re-derived, not that the record is honest.
+    """
     mismatches: list[str] = []
     detail: dict = {}
 
@@ -154,26 +184,73 @@ def verify(certificate: dict, evidence: EvidenceSet, corpus_size: int | None = N
         ("query", certificate["query"], evidence.query),
         ("mode", certificate["mode"], evidence.mode),
         ("k", certificate["k"], evidence.k),
+        (
+            "section_filter",
+            sorted(certificate.get("section_filter") or []),
+            sorted(evidence.section_filter),
+        ),
     ]
     if corpus_size is not None:
         checks.append(("corpus.size", certificate["corpus"]["size"], corpus_size))
+    if determinism is not None:
+        checks.append(("determinism", certificate["determinism"], determinism.as_dict()))
 
     for name, expected, actual in checks:
         if expected != actual:
             mismatches.append(name)
             detail[name] = {"expected": expected, "actual": actual}
 
-    actual_digest = evidence_digest(evidence.chunk_ids)
-    if certificate["evidence"]["digest"] != actual_digest:
+    expected_ids = certificate["evidence"]["chunk_ids"]
+    actual_ids = evidence.chunk_ids
+    actual_digest = evidence_digest(actual_ids)
+    # The stored list must hash to the stored digest, or the record itself was edited.
+    if evidence_digest(expected_ids) != certificate["evidence"]["digest"]:
+        mismatches.append("certificate.integrity")
+        detail["certificate.integrity"] = {
+            "expected": certificate["evidence"]["digest"],
+            "actual": evidence_digest(expected_ids),
+        }
+
+    if certificate["evidence"]["digest"] == actual_digest:
+        level = "exact"
+    else:
+        level = "set" if set(expected_ids) == set(actual_ids) else "failed"
         mismatches.append("evidence.digest")
-        expected_ids = certificate["evidence"]["chunk_ids"]
-        actual_ids = evidence.chunk_ids
         detail["evidence.digest"] = {
             "expected": certificate["evidence"]["digest"],
             "actual": actual_digest,
             "missing": sorted(set(expected_ids) - set(actual_ids)),
             "spurious": sorted(set(actual_ids) - set(expected_ids)),
-            "reordered_only": set(expected_ids) == set(actual_ids),
+            "reordered_only": level == "set",
         }
 
-    return VerificationResult(ok=not mismatches, mismatches=mismatches, detail=detail)
+    warnings = _environment_drift(
+        certificate.get("environment") or {}, environment or _environment()
+    )
+    return VerificationResult(
+        ok=not mismatches,
+        mismatches=mismatches,
+        detail=detail,
+        warnings=warnings,
+        level=level,
+        agreement={
+            "jaccard": jaccard(expected_ids, actual_ids),
+            "rbo": rank_biased_overlap(expected_ids, actual_ids),
+        },
+    )
+
+
+def _environment_drift(recorded: dict, current: dict) -> list[str]:
+    """Names of recorded environment entries that differ from the current ones."""
+    drift = [
+        f"environment.{key}"
+        for key in ("platform", "machine")
+        if key in recorded and recorded[key] != current.get(key)
+    ]
+    versions = current.get("versions", {})
+    drift.extend(
+        f"environment.versions.{name}"
+        for name, version in sorted((recorded.get("versions") or {}).items())
+        if versions.get(name) != version
+    )
+    return drift

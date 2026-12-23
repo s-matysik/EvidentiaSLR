@@ -1,0 +1,452 @@
+{
+ "info": {
+  "fixed 60/12": {
+   "chunks": 10818,
+   "median_words": 60.0,
+   "covered_chars": 3794.9117647058824
+  },
+  "fixed 60/18": {
+   "chunks": 12350,
+   "median_words": 60.0,
+   "covered_chars": 3708.735294117647
+  },
+  "sentence 60": {
+   "chunks": 10683,
+   "median_words": 49.0,
+   "covered_chars": 3197.3823529411766
+  },
+  "tei-section 60": {
+   "chunks": 11156,
+   "median_words": 48.0,
+   "covered_chars": 3031.5588235294117
+  },
+  "recursive 400/80 chars": {
+   "chunks": 11019,
+   "median_words": 61.0,
+   "covered_chars": 3859.9117647058824
+  },
+  "fixed 180/36": {
+   "chunks": 3623,
+   "median_words": 180.0,
+   "covered_chars": 11326.735294117647
+  },
+  "tei-section 180": {
+   "chunks": 3873,
+   "median_words": 159.0,
+   "covered_chars": 8645.70588235294
+  },
+  "semantic 90": {
+   "chunks": 2438,
+   "median_words": 198.0,
+   "covered_chars": 14193.35294117647
+  }
+ },
+ "chunker_pairs": {
+  "fixed 60/12 | fixed 60/18": {
+   "mean": 0.3372,
+   "ci": [
+    0.3055,
+    0.3717
+   ],
+   "median": 0.3257,
+   "record": 0.5308,
+   "max_possible": 0.9657,
+   "containment": 0.5052
+  },
+  "fixed 60/12 | sentence 60": {
+   "mean": 0.2208,
+   "ci": [
+    0.1932,
+    0.2479
+   ],
+   "median": 0.2301,
+   "record": 0.412,
+   "max_possible": 0.8185,
+   "containment": 0.3936
+  },
+  "fixed 60/12 | tei-section 60": {
+   "mean": 0.2037,
+   "ci": [
+    0.175,
+    0.2329
+   ],
+   "median": 0.1907,
+   "record": 0.3886,
+   "max_possible": 0.7848,
+   "containment": 0.3748
+  },
+  "fixed 60/12 | recursive 400/80 chars": {
+   "mean": 0.2825,
+   "ci": [
+    0.2532,
+    0.3137
+   ],
+   "median": 0.2911,
+   "record": 0.4877,
+   "max_possible": 0.938,
+   "containment": 0.4481
+  },
+  "fixed 60/12 | fixed 180/36": {
+   "mean": 0.1284,
+   "ci": [
+    0.1081,
+    0.1497
+   ],
+   "median": 0.1156,
+   "record": 0.4023,
+   "max_possible": 0.3354,
+   "containment": 0.443
+  },
+  "fixed 60/12 | tei-section 180": {
+   "mean": 0.1396,
+   "ci": [
+    0.1188,
+    0.161
+   ],
+   "median": 0.1467,
+   "record": 0.4197,
+   "max_possible": 0.4477,
+   "containment": 0.393
+  },
+  "fixed 60/12 | semantic 90": {
+   "mean": 0.0826,
+   "ci": [
+    0.066,
+    0.1019
+   ],
+   "median": 0.0826,
+   "record": 0.3048,
+   "max_possible": 0.3092,
+   "containment": 0.3368
+  },
+  "fixed 60/18 | sentence 60": {
+   "mean": 0.2468,
+   "ci": [
+    0.2149,
+    0.2788
+   ],
+   "median": 0.2374,
+   "record": 0.4607,
+   "max_possible": 0.8242,
+   "containment": 0.4285
+  },
+  "fixed 60/18 | tei-section 60": {
+   "mean": 0.2472,
+   "ci": [
+    0.2124,
+    0.284
+   ],
+   "median": 0.2364,
+   "record": 0.4526,
+   "max_possible": 0.7902,
+   "containment": 0.4379
+  },
+  "fixed 60/18 | recursive 400/80 chars": {
+   "mean": 0.2942,
+   "ci": [
+    0.2647,
+    0.3234
+   ],
+   "median": 0.299,
+   "record": 0.4991,
+   "max_possible": 0.9319,
+   "containment": 0.4644
+  },
+  "fixed 60/18 | fixed 180/36": {
+   "mean": 0.1296,
+   "ci": [
+    0.1088,
+    0.1512
+   ],
+   "median": 0.1127,
+   "record": 0.4146,
+   "max_possible": 0.3277,
+   "containment": 0.4532
+  },
+  "fixed 60/18 | tei-section 180": {
+   "mean": 0.1523,
+   "ci": [
+    0.1303,
+    0.1764
+   ],
+   "median": 0.1425,
+   "record": 0.4172,
+   "max_possible": 0.4376,
+   "containment": 0.4291
+  },
+  "fixed 60/18 | semantic 90": {
+   "mean": 0.0857,
+   "ci": [
+    0.0683,
+    0.1075
+   ],
+   "median": 0.0781,
+   "record": 0.3242,
+   "max_possible": 0.3018,
+   "containment": 0.3531
+  },
+  "sentence 60 | tei-section 60": {
+   "mean": 0.668,
+   "ci": [
+    0.6187,
+    0.7157
+   ],
+   "median": 0.6812,
+   "record": 0.7749,
+   "max_possible": 0.9121,
+   "containment": 0.829
+  },
+  "sentence 60 | recursive 400/80 chars": {
+   "mean": 0.2802,
+   "ci": [
+    0.2469,
+    0.3134
+   ],
+   "median": 0.2864,
+   "record": 0.4985,
+   "max_possible": 0.794,
+   "containment": 0.4845
+  },
+  "sentence 60 | fixed 180/36": {
+   "mean": 0.0971,
+   "ci": [
+    0.0804,
+    0.1162
+   ],
+   "median": 0.081,
+   "record": 0.3737,
+   "max_possible": 0.2824,
+   "containment": 0.3931
+  },
+  "sentence 60 | tei-section 180": {
+   "mean": 0.1198,
+   "ci": [
+    0.0985,
+    0.1419
+   ],
+   "median": 0.1054,
+   "record": 0.357,
+   "max_possible": 0.377,
+   "containment": 0.386
+  },
+  "sentence 60 | semantic 90": {
+   "mean": 0.0823,
+   "ci": [
+    0.0645,
+    0.1029
+   ],
+   "median": 0.0666,
+   "record": 0.321,
+   "max_possible": 0.2586,
+   "containment": 0.3759
+  },
+  "tei-section 60 | recursive 400/80 chars": {
+   "mean": 0.2601,
+   "ci": [
+    0.2253,
+    0.2999
+   ],
+   "median": 0.2553,
+   "record": 0.4735,
+   "max_possible": 0.7705,
+   "containment": 0.4656
+  },
+  "tei-section 60 | fixed 180/36": {
+   "mean": 0.0875,
+   "ci": [
+    0.0689,
+    0.1086
+   ],
+   "median": 0.0773,
+   "record": 0.3606,
+   "max_possible": 0.268,
+   "containment": 0.3668
+  },
+  "tei-section 60 | tei-section 180": {
+   "mean": 0.134,
+   "ci": [
+    0.1089,
+    0.16
+   ],
+   "median": 0.1167,
+   "record": 0.3676,
+   "max_possible": 0.356,
+   "containment": 0.4365
+  },
+  "tei-section 60 | semantic 90": {
+   "mean": 0.0725,
+   "ci": [
+    0.0539,
+    0.0951
+   ],
+   "median": 0.057,
+   "record": 0.3047,
+   "max_possible": 0.2451,
+   "containment": 0.3414
+  },
+  "recursive 400/80 chars | fixed 180/36": {
+   "mean": 0.14,
+   "ci": [
+    0.1207,
+    0.162
+   ],
+   "median": 0.1282,
+   "record": 0.4376,
+   "max_possible": 0.3415,
+   "containment": 0.4734
+  },
+  "recursive 400/80 chars | tei-section 180": {
+   "mean": 0.1432,
+   "ci": [
+    0.1201,
+    0.1659
+   ],
+   "median": 0.1443,
+   "record": 0.4033,
+   "max_possible": 0.4557,
+   "containment": 0.3944
+  },
+  "recursive 400/80 chars | semantic 90": {
+   "mean": 0.0893,
+   "ci": [
+    0.071,
+    0.109
+   ],
+   "median": 0.0846,
+   "record": 0.3399,
+   "max_possible": 0.3135,
+   "containment": 0.3599
+  },
+  "fixed 180/36 | tei-section 180": {
+   "mean": 0.2838,
+   "ci": [
+    0.2509,
+    0.3202
+   ],
+   "median": 0.2475,
+   "record": 0.5204,
+   "max_possible": 0.7645,
+   "containment": 0.5012
+  },
+  "fixed 180/36 | semantic 90": {
+   "mean": 0.2139,
+   "ci": [
+    0.1927,
+    0.2357
+   ],
+   "median": 0.2223,
+   "record": 0.4196,
+   "max_possible": 0.6981,
+   "containment": 0.432
+  },
+  "tei-section 180 | semantic 90": {
+   "mean": 0.1764,
+   "ci": [
+    0.1506,
+    0.205
+   ],
+   "median": 0.174,
+   "record": 0.3885,
+   "max_possible": 0.6338,
+   "containment": 0.3835
+  }
+ },
+ "rebuild": {
+  "fixed 60/12 | HNSW efS=64": {
+   "mean": 0.7993,
+   "ci": [
+    0.7436,
+    0.8524
+   ],
+   "median": 0.8296,
+   "vs_exact": {
+    "mean": 0.8131,
+    "ci": [
+     0.7538,
+     0.8691
+    ],
+    "median": 0.8625
+   }
+  },
+  "fixed 60/12 | HNSW efS=512": {
+   "mean": 0.9908,
+   "ci": [
+    0.9798,
+    1.0
+   ],
+   "median": 1.0,
+   "vs_exact": {
+    "mean": 0.9925,
+    "ci": [
+     0.9818,
+     1.0
+    ],
+    "median": 1.0
+   }
+  },
+  "fixed 60/12 | LSH 6 bits, 4 tables": {
+   "mean": 0.3747,
+   "ci": [
+    0.3413,
+    0.4103
+   ],
+   "median": 0.3686,
+   "vs_exact": {
+    "mean": 0.4844,
+    "ci": [
+     0.4437,
+     0.5277
+    ],
+    "median": 0.4964
+   }
+  },
+  "tei-section 180 | HNSW efS=64": {
+   "mean": 0.7608,
+   "ci": [
+    0.6977,
+    0.8207
+   ],
+   "median": 0.7822,
+   "vs_exact": {
+    "mean": 0.738,
+    "ci": [
+     0.6653,
+     0.8078
+    ],
+    "median": 0.7494
+   }
+  },
+  "tei-section 180 | HNSW efS=512": {
+   "mean": 0.972,
+   "ci": [
+    0.9561,
+    0.9864
+   ],
+   "median": 1.0,
+   "vs_exact": {
+    "mean": 0.9753,
+    "ci": [
+     0.9615,
+     0.9876
+    ],
+    "median": 1.0
+   }
+  },
+  "tei-section 180 | LSH 6 bits, 4 tables": {
+   "mean": 0.3474,
+   "ci": [
+    0.3118,
+    0.384
+   ],
+   "median": 0.3373,
+   "vs_exact": {
+    "mean": 0.4662,
+    "ci": [
+     0.4269,
+     0.5066
+    ],
+    "median": 0.4528
+   }
+  }
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "avx2": {
+  "vec_components_differ": 0.03196877687016337,
+  "max_diff": 1.000000000001e-06,
+  "k10_p9_order": 34,
+  "k10_p9_set": 34,
+  "k10_p6_order": 34,
+  "k10_p6_set": 34,
+  "k20_p9_order": 34,
+  "k20_p9_set": 34,
+  "k20_p6_order": 34,
+  "k20_p6_set": 34
+ },
+ "sse": {
+  "vec_components_differ": 0.03240093866437375,
+  "max_diff": 1.000000000001e-06,
+  "k10_p9_order": 34,
+  "k10_p9_set": 34,
+  "k10_p6_order": 34,
+  "k10_p6_set": 34,
+  "k20_p9_order": 34,
+  "k20_p9_set": 34,
+  "k20_p6_order": 34,
+  "k20_p6_set": 34
+ },
+ "t213": {
+  "vec_components_differ": 0.02600583978217254,
+  "max_diff": 1.000000000001e-06,
+  "k10_p9_order": 34,
+  "k10_p9_set": 34,
+  "k10_p6_order": 34,
+  "k10_p6_set": 34,
+  "k20_p9_order": 34,
+  "k20_p9_set": 34,
+  "k20_p6_order": 34,
+  "k20_p6_set": 34
+ },
+ "min_gap": 1.192491999646439e-06
+}

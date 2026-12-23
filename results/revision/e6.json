@@ -1,0 +1,48 @@
+{
+ "stats": {
+  "records": 70,
+  "with_abstract": 58,
+  "with_full_text": 70,
+  "with_sections": 70,
+  "duplicates_removed": 0,
+  "recommended_chunker": "tei-section"
+ },
+ "hash81": "7eb267b26928d1effb30888e2f815a8a5a499316904962d3cdb506f40435293e",
+ "hash73": "ae21989c65185fc05bec1b6338189c08f917a983470a1af6616a2bb7ca382b71",
+ "records": [
+  70,
+  70
+ ],
+ "median_words": [
+  6120.5,
+  6120.5
+ ],
+ "chunks": [
+  3269,
+  3269
+ ],
+ "same_key": 70,
+ "identical_records": 60,
+ "rejected": 34,
+ "named": [
+  "corpus.hash",
+  "evidence.digest"
+ ],
+ "text_jaccard": [
+  0.9920005789890132,
+  0.9774593683618719,
+  0.9999455337690631
+ ],
+ "cert": {
+  "ok": true,
+  "level": "exact",
+  "mismatches": [],
+  "warnings": [],
+  "agreement": {
+   "jaccard": 1.0,
+   "rbo": 0.9999999999999999
+  },
+  "detail": {}
+ },
+ "methods_chunks": 1088
+}

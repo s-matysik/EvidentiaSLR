@@ -1,6 +1,6 @@
 {
- "_comment": "HNSW stability where its non-determinism actually lives: multi-threaded build. The seed argument is inert in faiss 1.15.0 (hnsw.rng has no settable seed), so single-threaded builds are bit-identical and measure nothing.",
- "corpus": "/Users/sebastianmatysik/!!!Evidentia softwarex/data/corpus60.jsonl",
+ "_comment": "HNSW stability under a multi-threaded build. In 1.0.0 the seed was written to a temporary object and had no effect; 1.1.0 assigns faiss.RandomGenerator(seed), so single-threaded builds now vary with the seed and repeat for a fixed one.",
+ "corpus": "data/corpus60.jsonl",
  "corpus_sizes": [
   74
  ],

@@ -1,0 +1,119 @@
+[
+ {
+  "esf": [
+   0.8485,
+   0.8088,
+   0.8868
+  ],
+  "ess": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "set_identical": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "order_identical": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "rbo_builds": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "rbo_exact": [
+   0.914,
+   0.8725,
+   0.9495
+  ],
+  "worst_query_esf": 0.45,
+  "worst_query_ess": 1.0,
+  "name": "t1_seed-attr_vary",
+  "faiss": "1.13.2",
+  "encoder": "hash",
+  "builds": 10,
+  "distinct_graphs": 1
+ },
+ {
+  "esf": [
+   0.8353,
+   0.7853,
+   0.8824
+  ],
+  "ess": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "set_identical": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "order_identical": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "rbo_builds": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "rbo_exact": [
+   0.8855,
+   0.8289,
+   0.9318
+  ],
+  "worst_query_esf": 0.35,
+  "worst_query_ess": 1.0,
+  "name": "t1_seed-obj_fixed",
+  "faiss": "1.13.2",
+  "encoder": "hash",
+  "builds": 10,
+  "distinct_graphs": 1
+ },
+ {
+  "esf": [
+   0.8397,
+   0.7951,
+   0.8822
+  ],
+  "ess": [
+   0.8949,
+   0.8645,
+   0.9239
+  ],
+  "set_identical": [
+   0.3902,
+   0.2941,
+   0.4922
+  ],
+  "order_identical": [
+   0.3902,
+   0.2941,
+   0.4922
+  ],
+  "rbo_builds": [
+   0.952,
+   0.9292,
+   0.9727
+  ],
+  "rbo_exact": [
+   0.9124,
+   0.8782,
+   0.9456
+  ],
+  "worst_query_esf": 0.43,
+  "worst_query_ess": 0.6638,
+  "name": "t8_seed-obj_fixed",
+  "faiss": "1.13.2",
+  "encoder": "hash",
+  "builds": 10,
+  "distinct_graphs": 10
+ }
+]

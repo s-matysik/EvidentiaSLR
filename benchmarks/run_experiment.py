@@ -412,8 +412,8 @@ def variance_decomposition(
 
     The headline comparison. Index disagreement is measured across build seeds
     at a fixed chunker; chunker disagreement across chunkers at a fixed exact
-    index. Both are reported as span agreement so the two numbers are on one
-    scale.
+    index. The range of the index
+    axis is reported beside its agreement and must not be compared with it.
     """
     by_seed: dict[tuple, list[float]] = {}
     for row in approx:
@@ -425,6 +425,7 @@ def variance_decomposition(
     index_spread = [
         max(values) - min(values) for values in by_seed.values() if len(values) > 1
     ]
+    index_agreement = [statistics.mean(values) for values in by_seed.values() if len(values) > 1]
     chunker_agreement = [row["span_jaccard"] for row in chunker_rows]
 
     within_chunker = [row["mean_span_jaccard"] for row in (stability_rows or [])]
@@ -432,7 +433,10 @@ def variance_decomposition(
     return {
         "index_axis": {
             "n_cells": len(index_spread),
-            "median_span_jaccard_spread": statistics.median(index_spread) if index_spread else None,
+            "median_span_jaccard_vs_exact": (
+                statistics.median(index_agreement) if index_agreement else None
+            ),
+            "median_span_jaccard_range": statistics.median(index_spread) if index_spread else None,
         },
         "chunker_choice_axis": {
             "n_comparisons": len(chunker_agreement),
@@ -445,8 +449,9 @@ def variance_decomposition(
             "min_span_jaccard": min(within_chunker) if within_chunker else None,
         },
         "note": (
-            "Three axes on one scale. index_axis: range of span agreement across "
-            "index build seeds at a fixed chunker. chunker_choice_axis: span "
+            "Three axes. index_axis: span agreement with the exact evidence set, averaged over "
+            "index build seeds at a fixed chunker, and separately its range (max - min), which "
+            "is a spread and not comparable with the agreements below. chunker_choice_axis: span "
             "overlap between different chunkers at an exact index. "
             "chunker_seed_axis: span overlap between repeated runs of the SAME "
             "chunker configuration, which is the chunker-side analogue of "

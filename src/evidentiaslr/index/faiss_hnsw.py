@@ -1,10 +1,19 @@
 """FAISS HNSW backend.
 
 HNSW assigns each node a level from a random draw, and a multi-threaded build
-visits nodes in a non-fixed order, so two builds of the same data produce
-different graphs. Pinning `threads=1` removes the ordering component; the
-level draw remains seed-dependent, which is why `seed` is a first-class
-argument here rather than buried in global state.
+links nodes in a non-fixed order, so two builds of the same data can produce
+different graphs. Both sources are controlled here: `seed` drives the level
+draw and `threads=1` fixes the linking order. With both pinned a build is
+repeatable; with `threads > 1` the seed is still applied but the linking order
+is not controlled, and the spec says so through its `threads` field.
+
+The seed must be set by assigning a new generator,
+
+    index.hnsw.rng = faiss.RandomGenerator(seed)
+
+and not through `index.hnsw.rng.seed = seed`: the SWIG proxy has no `seed`
+member, so the latter binds an attribute on a temporary object and is lost
+without an error. Release 1.0.0 did the latter.
 """
 
 from __future__ import annotations
@@ -52,7 +61,7 @@ class FaissHNSW(BaseIndex):
     @property
     def spec(self) -> str:
         return (
-            f"faiss-hnsw/v1(M={self.m},efC={self.ef_construction},"
+            f"faiss-hnsw/v2(M={self.m},efC={self.ef_construction},"
             f"efS={self.ef_search},threads={self.threads},seed={self.seed})"
         )
 
@@ -64,11 +73,8 @@ class FaissHNSW(BaseIndex):
         index = faiss.IndexHNSWFlat(self.dimension, self.m, faiss.METRIC_INNER_PRODUCT)
         index.hnsw.efConstruction = self.ef_construction
         index.hnsw.efSearch = self.ef_search
-        # Level assignment is drawn from FAISS's RNG; expose it to the caller.
-        try:
-            index.hnsw.rng.seed = self.seed
-        except AttributeError:  # pragma: no cover - version dependent
-            pass
+        # Replace the generator: writing `rng.seed` is a silent no-op.
+        index.hnsw.rng = faiss.RandomGenerator(int(self.seed))
 
         normalised = matrix.astype(np.float32)
         faiss.normalize_L2(normalised)

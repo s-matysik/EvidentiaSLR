@@ -1,11 +1,11 @@
 """Reproducibility metrics for retrieval-augmented literature analysis.
 
 Three quantities, deliberately kept in separate modules because they answer
-different questions and can move independently:
+different questions:
 
     fidelity  (ESF)  how much of the true top-k came back
     stability (ESS)  do repeated builds of one configuration agree
-    divergence (SD)  do the conclusions change
+    divergence (SD)  do the claims grounded in the evidence change
 
 plus `agreement` (the rank-comparison primitives the three share),
 `crossover` (is an approximate index warranted at this corpus size) and

@@ -1,0 +1,422 @@
+[
+ {
+  "fault": "none (control)",
+  "n": 34,
+  "evidence_changed": 0,
+  "rejected_100": 0,
+  "rejected_110": 0,
+  "warned_110": 0,
+  "order_only": 0,
+  "named_100": {},
+  "named_110": {},
+  "warnings_110": {}
+ },
+ {
+  "fault": "corpus: one record removed",
+  "n": 34,
+  "evidence_changed": 4,
+  "rejected_100": 34,
+  "rejected_110": 34,
+  "warned_110": 0,
+  "order_only": 1,
+  "named_100": {
+   "corpus.hash": 34,
+   "corpus.size": 34,
+   "evidence.digest": 4
+  },
+  "named_110": {
+   "corpus.hash": 34,
+   "corpus.size": 34,
+   "evidence.digest": 4
+  },
+  "warnings_110": {}
+ },
+ {
+  "fault": "corpus: one character added in one record",
+  "n": 34,
+  "evidence_changed": 4,
+  "rejected_100": 34,
+  "rejected_110": 34,
+  "warned_110": 0,
+  "order_only": 0,
+  "named_100": {
+   "corpus.hash": 34,
+   "evidence.digest": 4
+  },
+  "named_110": {
+   "corpus.hash": 34,
+   "evidence.digest": 4
+  },
+  "warnings_110": {}
+ },
+ {
+  "fault": "chunker: max_words 180 to 170",
+  "n": 34,
+  "evidence_changed": 34,
+  "rejected_100": 34,
+  "rejected_110": 34,
+  "warned_110": 0,
+  "order_only": 0,
+  "named_100": {
+   "pipeline.chunker": 34,
+   "evidence.digest": 34
+  },
+  "named_110": {
+   "pipeline.chunker": 34,
+   "evidence.digest": 34
+  },
+  "warnings_110": {}
+ },
+ {
+  "fault": "embedder: same dimension, n-gram 4 to 5",
+  "n": 34,
+  "evidence_changed": 34,
+  "rejected_100": 34,
+  "rejected_110": 34,
+  "warned_110": 0,
+  "order_only": 0,
+  "named_100": {
+   "pipeline.embedder": 34,
+   "evidence.digest": 34
+  },
+  "named_110": {
+   "pipeline.embedder": 34,
+   "evidence.digest": 34
+  },
+  "warnings_110": {}
+ },
+ {
+  "fault": "index: flat to HNSW",
+  "n": 34,
+  "evidence_changed": 20,
+  "rejected_100": 34,
+  "rejected_110": 34,
+  "warned_110": 0,
+  "order_only": 0,
+  "named_100": {
+   "pipeline.index": 34,
+   "evidence.digest": 20
+  },
+  "named_110": {
+   "pipeline.index": 34,
+   "evidence.digest": 20
+  },
+  "warnings_110": {}
+ },
+ {
+  "fault": "query: trailing question mark",
+  "n": 34,
+  "evidence_changed": 30,
+  "rejected_100": 34,
+  "rejected_110": 34,
+  "warned_110": 0,
+  "order_only": 4,
+  "named_100": {
+   "query": 34,
+   "evidence.digest": 30
+  },
+  "named_110": {
+   "query": 34,
+   "evidence.digest": 30
+  },
+  "warnings_110": {}
+ },
+ {
+  "fault": "mode: hybrid to dense",
+  "n": 34,
+  "evidence_changed": 34,
+  "rejected_100": 34,
+  "rejected_110": 34,
+  "warned_110": 0,
+  "order_only": 0,
+  "named_100": {
+   "mode": 34,
+   "evidence.digest": 34
+  },
+  "named_110": {
+   "mode": 34,
+   "evidence.digest": 34
+  },
+  "warnings_110": {}
+ },
+ {
+  "fault": "k: 10 to 11",
+  "n": 34,
+  "evidence_changed": 34,
+  "rejected_100": 34,
+  "rejected_110": 34,
+  "warned_110": 0,
+  "order_only": 0,
+  "named_100": {
+   "k": 34,
+   "evidence.digest": 34
+  },
+  "named_110": {
+   "k": 34,
+   "evidence.digest": 34
+  },
+  "warnings_110": {}
+ },
+ {
+  "fault": "section filter: none to methods, same index",
+  "n": 34,
+  "evidence_changed": 34,
+  "rejected_100": 34,
+  "rejected_110": 34,
+  "warned_110": 0,
+  "order_only": 0,
+  "named_100": {
+   "evidence.digest": 34
+  },
+  "named_110": {
+   "section_filter": 34,
+   "evidence.digest": 34
+  },
+  "warnings_110": {}
+ },
+ {
+  "fault": "corpus size recorded wrongly",
+  "n": 34,
+  "evidence_changed": 0,
+  "rejected_100": 34,
+  "rejected_110": 34,
+  "warned_110": 0,
+  "order_only": 0,
+  "named_100": {
+   "corpus.size": 34
+  },
+  "named_110": {
+   "corpus.size": 34
+  },
+  "warnings_110": {}
+ },
+ {
+  "fault": "vector precision 6 to 5",
+  "n": 34,
+  "evidence_changed": 0,
+  "rejected_100": 34,
+  "rejected_110": 34,
+  "warned_110": 0,
+  "order_only": 0,
+  "named_100": {
+   "pipeline.embedder": 34
+  },
+  "named_110": {
+   "pipeline.embedder": 34,
+   "determinism": 34
+  },
+  "warnings_110": {}
+ },
+ {
+  "fault": "vector precision 6 to 4",
+  "n": 34,
+  "evidence_changed": 0,
+  "rejected_100": 34,
+  "rejected_110": 34,
+  "warned_110": 0,
+  "order_only": 0,
+  "named_100": {
+   "pipeline.embedder": 34
+  },
+  "named_110": {
+   "pipeline.embedder": 34,
+   "determinism": 34
+  },
+  "warnings_110": {}
+ },
+ {
+  "fault": "vector precision 6 to 3",
+  "n": 34,
+  "evidence_changed": 1,
+  "rejected_100": 34,
+  "rejected_110": 34,
+  "warned_110": 0,
+  "order_only": 1,
+  "named_100": {
+   "pipeline.embedder": 34,
+   "evidence.digest": 1
+  },
+  "named_110": {
+   "pipeline.embedder": 34,
+   "determinism": 34,
+   "evidence.digest": 1
+  },
+  "warnings_110": {}
+ },
+ {
+  "fault": "vector precision 6 to 5, not declared",
+  "n": 34,
+  "evidence_changed": 0,
+  "rejected_100": 0,
+  "rejected_110": 0,
+  "warned_110": 0,
+  "order_only": 0,
+  "named_100": {},
+  "named_110": {},
+  "warnings_110": {}
+ },
+ {
+  "fault": "vector precision 6 to 3, not declared",
+  "n": 34,
+  "evidence_changed": 1,
+  "rejected_100": 1,
+  "rejected_110": 1,
+  "warned_110": 0,
+  "order_only": 1,
+  "named_100": {
+   "evidence.digest": 1
+  },
+  "named_110": {
+   "evidence.digest": 1
+  },
+  "warnings_110": {}
+ },
+ {
+  "fault": "score precision 9 to 6",
+  "n": 34,
+  "evidence_changed": 0,
+  "rejected_100": 34,
+  "rejected_110": 34,
+  "warned_110": 0,
+  "order_only": 0,
+  "named_100": {
+   "pipeline.index": 34
+  },
+  "named_110": {
+   "pipeline.index": 34,
+   "determinism": 34
+  },
+  "warnings_110": {}
+ },
+ {
+  "fault": "score precision 9 to 3",
+  "n": 34,
+  "evidence_changed": 8,
+  "rejected_100": 34,
+  "rejected_110": 34,
+  "warned_110": 0,
+  "order_only": 8,
+  "named_100": {
+   "pipeline.index": 34,
+   "evidence.digest": 8
+  },
+  "named_110": {
+   "pipeline.index": 34,
+   "determinism": 34,
+   "evidence.digest": 8
+  },
+  "warnings_110": {}
+ },
+ {
+  "fault": "determinism seed 42 to 7",
+  "n": 34,
+  "evidence_changed": 0,
+  "rejected_100": 0,
+  "rejected_110": 34,
+  "warned_110": 0,
+  "order_only": 0,
+  "named_100": {},
+  "named_110": {
+   "determinism": 34
+  },
+  "warnings_110": {}
+ },
+ {
+  "fault": "tie order: ranks 3 and 4 swapped",
+  "n": 34,
+  "evidence_changed": 34,
+  "rejected_100": 34,
+  "rejected_110": 34,
+  "warned_110": 0,
+  "order_only": 34,
+  "named_100": {
+   "evidence.digest": 34
+  },
+  "named_110": {
+   "evidence.digest": 34
+  },
+  "warnings_110": {}
+ },
+ {
+  "fault": "corpus file read in reverse order",
+  "n": 34,
+  "evidence_changed": 0,
+  "rejected_100": 0,
+  "rejected_110": 0,
+  "warned_110": 0,
+  "order_only": 0,
+  "named_100": {},
+  "named_110": {},
+  "warnings_110": {}
+ },
+ {
+  "fault": "NumPy version changed, evidence identical",
+  "n": 34,
+  "evidence_changed": 0,
+  "rejected_100": 0,
+  "rejected_110": 0,
+  "warned_110": 34,
+  "order_only": 0,
+  "named_100": {},
+  "named_110": {},
+  "warnings_110": {
+   "environment.versions.numpy": 34
+  }
+ },
+ {
+  "fault": "machine changed, evidence identical",
+  "n": 34,
+  "evidence_changed": 0,
+  "rejected_100": 0,
+  "rejected_110": 0,
+  "warned_110": 34,
+  "order_only": 0,
+  "named_100": {},
+  "named_110": {},
+  "warnings_110": {
+   "environment.machine": 34
+  }
+ },
+ {
+  "fault": "certificate edited: one chunk id replaced, digest left",
+  "n": 34,
+  "evidence_changed": 0,
+  "rejected_100": 0,
+  "rejected_110": 34,
+  "warned_110": 0,
+  "order_only": 0,
+  "named_100": {},
+  "named_110": {
+   "certificate.integrity": 34
+  },
+  "warnings_110": {}
+ },
+ {
+  "fault": "certificate forged: chunk id and digest replaced",
+  "n": 34,
+  "evidence_changed": 0,
+  "rejected_100": 34,
+  "rejected_110": 34,
+  "warned_110": 0,
+  "order_only": 0,
+  "named_100": {
+   "evidence.digest": 34
+  },
+  "named_110": {
+   "evidence.digest": 34
+  },
+  "warnings_110": {}
+ },
+ {
+  "fault": "certificate edited: date changed",
+  "n": 34,
+  "evidence_changed": 0,
+  "rejected_100": 0,
+  "rejected_110": 0,
+  "warned_110": 0,
+  "order_only": 0,
+  "named_100": {},
+  "named_110": {},
+  "warnings_110": {}
+ }
+]

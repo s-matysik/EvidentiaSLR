@@ -13,6 +13,7 @@ mistaken for a green one.
 from __future__ import annotations
 
 import importlib.util
+import re
 
 import numpy as np
 import pytest
@@ -109,7 +110,7 @@ def test_repeated_search_on_one_index_is_identical(built):
 
 def test_spec_is_stable_and_descriptive(built):
     index, _, _ = built
-    assert "/" in index.spec and "v1(" in index.spec
+    assert re.search(r"/v\d+\(", index.spec)
     assert index.spec == index.spec
 
 
@@ -205,3 +206,26 @@ def test_build_is_independent_of_id_ordering(name, kwargs, vectors):
         assert result_a == result_b
     else:
         assert len(result_b) == len(result_a)
+
+
+def test_hnsw_seed_is_applied_and_single_thread_build_is_repeatable():
+    """Regression for 1.0.0, where the seed was written to a temporary object.
+
+    The earlier contract test passed vacuously: builds were identical because
+    the seed did nothing. Both halves are needed to exclude that.
+    """
+    pytest.importorskip("faiss")
+    import faiss
+
+    matrix = np.random.default_rng(0).normal(size=(3000, 32))
+    ids = [f"c{i:05d}" for i in range(len(matrix))]
+
+    def levels(seed):
+        index = build_index("faiss-hnsw", m=8, seed=seed, threads=1)
+        index.build(matrix, ids)
+        return faiss.vector_to_array(index._index.hnsw.levels), index.search(matrix[0], 10)
+
+    (levels_a, result_a), (levels_b, result_b) = levels(1), levels(1)
+    assert (levels_a == levels_b).all()
+    assert result_a == result_b
+    assert (levels_a != levels(2)[0]).any()

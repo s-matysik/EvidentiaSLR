@@ -1,0 +1,314 @@
+[
+ {
+  "esf": [
+   0.8309,
+   0.7838,
+   0.875
+  ],
+  "ess": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "set_identical": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "order_identical": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "rbo_builds": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "rbo_exact": [
+   0.9027,
+   0.8591,
+   0.9403
+  ],
+  "worst_query_esf": 0.35,
+  "worst_query_ess": 1.0,
+  "name": "t1_seed-attr_vary",
+  "faiss": "1.16.1",
+  "encoder": "hash",
+  "builds": 10,
+  "distinct_graphs": 1
+ },
+ {
+  "esf": [
+   0.8382,
+   0.7897,
+   0.8853
+  ],
+  "ess": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "set_identical": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "order_identical": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "rbo_builds": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "rbo_exact": [
+   0.8952,
+   0.8422,
+   0.9414
+  ],
+  "worst_query_esf": 0.45,
+  "worst_query_ess": 1.0,
+  "name": "t1_seed-obj_fixed",
+  "faiss": "1.16.1",
+  "encoder": "hash",
+  "builds": 10,
+  "distinct_graphs": 1
+ },
+ {
+  "esf": [
+   0.8382,
+   0.7897,
+   0.8853
+  ],
+  "ess": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "set_identical": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "order_identical": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "rbo_builds": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "rbo_exact": [
+   0.8952,
+   0.8422,
+   0.9414
+  ],
+  "worst_query_esf": 0.45,
+  "worst_query_ess": 1.0,
+  "name": "t8_seed-obj_fixed",
+  "faiss": "1.16.1",
+  "encoder": "hash",
+  "builds": 10,
+  "distinct_graphs": 1
+ },
+ {
+  "esf": [
+   0.8418,
+   0.8034,
+   0.8796
+  ],
+  "ess": [
+   0.7719,
+   0.7244,
+   0.8162
+  ],
+  "set_identical": [
+   0.1549,
+   0.0654,
+   0.2641
+  ],
+  "order_identical": [
+   0.1549,
+   0.0654,
+   0.2641
+  ],
+  "rbo_builds": [
+   0.89,
+   0.8575,
+   0.921
+  ],
+  "rbo_exact": [
+   0.8959,
+   0.8597,
+   0.9298
+  ],
+  "worst_query_esf": 0.485,
+  "worst_query_ess": 0.3746,
+  "name": "t1_seed-obj_vary",
+  "faiss": "1.16.1",
+  "encoder": "hash",
+  "builds": 10,
+  "distinct_graphs": 10
+ },
+ {
+  "esf": [
+   0.8428,
+   0.8031,
+   0.88
+  ],
+  "ess": [
+   0.7695,
+   0.7202,
+   0.8162
+  ],
+  "set_identical": [
+   0.1366,
+   0.0523,
+   0.2451
+  ],
+  "order_identical": [
+   0.1366,
+   0.0523,
+   0.2451
+  ],
+  "rbo_builds": [
+   0.8878,
+   0.8515,
+   0.9212
+  ],
+  "rbo_exact": [
+   0.8995,
+   0.864,
+   0.9314
+  ],
+  "worst_query_esf": 0.465,
+  "worst_query_ess": 0.3675,
+  "name": "t1_seed-fixed_order-vary",
+  "faiss": "1.16.1",
+  "encoder": "hash",
+  "builds": 10,
+  "distinct_graphs": 10
+ },
+ {
+  "esf": [
+   0.8382,
+   0.7897,
+   0.8853
+  ],
+  "ess": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "set_identical": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "order_identical": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "rbo_builds": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "rbo_exact": [
+   0.8952,
+   0.8422,
+   0.9414
+  ],
+  "worst_query_esf": 0.45,
+  "worst_query_ess": 1.0,
+  "name": "t2_seed-obj_fixed",
+  "faiss": "1.16.1",
+  "encoder": "hash",
+  "builds": 10,
+  "distinct_graphs": 1
+ },
+ {
+  "esf": [
+   0.8382,
+   0.7897,
+   0.8853
+  ],
+  "ess": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "set_identical": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "order_identical": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "rbo_builds": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "rbo_exact": [
+   0.8952,
+   0.8422,
+   0.9414
+  ],
+  "worst_query_esf": 0.45,
+  "worst_query_ess": 1.0,
+  "name": "t4_seed-obj_fixed",
+  "faiss": "1.16.1",
+  "encoder": "hash",
+  "builds": 10,
+  "distinct_graphs": 1
+ },
+ {
+  "esf": [
+   0.8418,
+   0.8034,
+   0.8796
+  ],
+  "ess": [
+   0.7719,
+   0.7244,
+   0.8162
+  ],
+  "set_identical": [
+   0.1549,
+   0.0654,
+   0.2641
+  ],
+  "order_identical": [
+   0.1549,
+   0.0654,
+   0.2641
+  ],
+  "rbo_builds": [
+   0.89,
+   0.8575,
+   0.921
+  ],
+  "rbo_exact": [
+   0.8959,
+   0.8597,
+   0.9298
+  ],
+  "worst_query_esf": 0.485,
+  "worst_query_ess": 0.3746,
+  "name": "t8_seed-obj_vary",
+  "faiss": "1.16.1",
+  "encoder": "hash",
+  "builds": 10,
+  "distinct_graphs": 10
+ }
+]

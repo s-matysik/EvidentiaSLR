@@ -1,0 +1,348 @@
+{
+ "cpu": "\t: Intel(R) Xeon(R) Processor @ 2.30GHz",
+ "rows": [
+  {
+   "set": "74 articles",
+   "n": 10818,
+   "dim": 384,
+   "method": "library exact (NumPy float64, 1 thread)",
+   "median_ms": 2.414,
+   "lo": 1.768,
+   "hi": 3.518,
+   "p95": 4.054
+  },
+  {
+   "set": "74 articles",
+   "n": 10818,
+   "dim": 384,
+   "method": "FAISS flat, 1 thread",
+   "median_ms": 1.058,
+   "lo": 0.864,
+   "hi": 1.116,
+   "p95": 1.317
+  },
+  {
+   "set": "74 articles",
+   "n": 10818,
+   "dim": 384,
+   "method": "FAISS flat, 4 threads",
+   "median_ms": 1.021,
+   "lo": 0.856,
+   "hi": 1.335,
+   "p95": 2.23
+  },
+  {
+   "set": "74 articles",
+   "n": 10818,
+   "dim": 384,
+   "method": "HNSW efS=64, 1 thread",
+   "median_ms": 0.368,
+   "lo": 0.23,
+   "hi": 0.455,
+   "p95": 0.603,
+   "build_s": 1.3
+  },
+  {
+   "set": "74 articles",
+   "n": 10818,
+   "dim": 384,
+   "method": "HNSW efS=512, 1 thread",
+   "median_ms": 1.425,
+   "lo": 1.006,
+   "hi": 1.463,
+   "p95": 1.564,
+   "build_s": 1.3
+  },
+  {
+   "set": "TREC-COVID sample",
+   "n": 1000,
+   "dim": 1024,
+   "method": "library exact (NumPy float64, 1 thread)",
+   "median_ms": 0.701,
+   "lo": 0.667,
+   "hi": 0.765,
+   "p95": 1.541
+  },
+  {
+   "set": "TREC-COVID sample",
+   "n": 1000,
+   "dim": 1024,
+   "method": "FAISS flat, 1 thread",
+   "median_ms": 0.305,
+   "lo": 0.295,
+   "hi": 0.418,
+   "p95": 0.391
+  },
+  {
+   "set": "TREC-COVID sample",
+   "n": 1000,
+   "dim": 1024,
+   "method": "FAISS flat, 4 threads",
+   "median_ms": 0.3,
+   "lo": 0.283,
+   "hi": 0.316,
+   "p95": 0.419
+  },
+  {
+   "set": "TREC-COVID sample",
+   "n": 1000,
+   "dim": 1024,
+   "method": "HNSW efS=64, 1 thread",
+   "median_ms": 0.198,
+   "lo": 0.183,
+   "hi": 0.225,
+   "p95": 0.296,
+   "build_s": 0.2
+  },
+  {
+   "set": "TREC-COVID sample",
+   "n": 1000,
+   "dim": 1024,
+   "method": "HNSW efS=512, 1 thread",
+   "median_ms": 0.564,
+   "lo": 0.513,
+   "hi": 0.633,
+   "p95": 0.774,
+   "build_s": 0.2
+  },
+  {
+   "set": "TREC-COVID sample",
+   "n": 10000,
+   "dim": 1024,
+   "method": "library exact (NumPy float64, 1 thread)",
+   "median_ms": 8.311,
+   "lo": 7.782,
+   "hi": 11.899,
+   "p95": 9.045
+  },
+  {
+   "set": "TREC-COVID sample",
+   "n": 10000,
+   "dim": 1024,
+   "method": "FAISS flat, 1 thread",
+   "median_ms": 2.752,
+   "lo": 2.257,
+   "hi": 3.353,
+   "p95": 4.394
+  },
+  {
+   "set": "TREC-COVID sample",
+   "n": 10000,
+   "dim": 1024,
+   "method": "FAISS flat, 4 threads",
+   "median_ms": 2.057,
+   "lo": 1.909,
+   "hi": 3.344,
+   "p95": 3.288
+  },
+  {
+   "set": "TREC-COVID sample",
+   "n": 10000,
+   "dim": 1024,
+   "method": "HNSW efS=64, 1 thread",
+   "median_ms": 0.472,
+   "lo": 0.405,
+   "hi": 0.584,
+   "p95": 0.64,
+   "build_s": 1.8
+  },
+  {
+   "set": "TREC-COVID sample",
+   "n": 10000,
+   "dim": 1024,
+   "method": "HNSW efS=512, 1 thread",
+   "median_ms": 1.786,
+   "lo": 1.268,
+   "hi": 3.343,
+   "p95": 2.073,
+   "build_s": 1.8
+  },
+  {
+   "set": "TREC-COVID sample",
+   "n": 30000,
+   "dim": 1024,
+   "method": "library exact (NumPy float64, 1 thread)",
+   "median_ms": 19.885,
+   "lo": 18.254,
+   "hi": 25.839,
+   "p95": 23.473
+  },
+  {
+   "set": "TREC-COVID sample",
+   "n": 30000,
+   "dim": 1024,
+   "method": "FAISS flat, 1 thread",
+   "median_ms": 12.025,
+   "lo": 11.585,
+   "hi": 13.148,
+   "p95": 12.441
+  },
+  {
+   "set": "TREC-COVID sample",
+   "n": 30000,
+   "dim": 1024,
+   "method": "FAISS flat, 4 threads",
+   "median_ms": 5.823,
+   "lo": 5.373,
+   "hi": 9.578,
+   "p95": 10.25
+  },
+  {
+   "set": "TREC-COVID sample",
+   "n": 30000,
+   "dim": 1024,
+   "method": "HNSW efS=64, 1 thread",
+   "median_ms": 0.394,
+   "lo": 0.334,
+   "hi": 0.596,
+   "p95": 0.521,
+   "build_s": 8.0
+  },
+  {
+   "set": "TREC-COVID sample",
+   "n": 30000,
+   "dim": 1024,
+   "method": "HNSW efS=512, 1 thread",
+   "median_ms": 2.283,
+   "lo": 1.845,
+   "hi": 3.279,
+   "p95": 2.756,
+   "build_s": 8.0
+  },
+  {
+   "set": "TREC-COVID sample",
+   "n": 100000,
+   "dim": 1024,
+   "method": "library exact (NumPy float64, 1 thread)",
+   "median_ms": 74.563,
+   "lo": 63.23,
+   "hi": 119.119,
+   "p95": 86.228
+  },
+  {
+   "set": "TREC-COVID sample",
+   "n": 100000,
+   "dim": 1024,
+   "method": "FAISS flat, 1 thread",
+   "median_ms": 42.676,
+   "lo": 38.812,
+   "hi": 48.254,
+   "p95": 51.746
+  },
+  {
+   "set": "TREC-COVID sample",
+   "n": 100000,
+   "dim": 1024,
+   "method": "FAISS flat, 4 threads",
+   "median_ms": 25.258,
+   "lo": 20.412,
+   "hi": 39.736,
+   "p95": 35.251
+  },
+  {
+   "set": "TREC-COVID sample",
+   "n": 100000,
+   "dim": 1024,
+   "method": "HNSW efS=64, 1 thread",
+   "median_ms": 0.511,
+   "lo": 0.456,
+   "hi": 0.716,
+   "p95": 0.684,
+   "build_s": 39.5
+  },
+  {
+   "set": "TREC-COVID sample",
+   "n": 100000,
+   "dim": 1024,
+   "method": "HNSW efS=512, 1 thread",
+   "median_ms": 3.737,
+   "lo": 2.814,
+   "hi": 3.918,
+   "p95": 4.677,
+   "build_s": 39.5
+  },
+  {
+   "set": "TREC-COVID",
+   "n": 171332,
+   "dim": 1024,
+   "method": "library exact (NumPy float64, 1 thread)",
+   "median_ms": 137.805,
+   "lo": 112.517,
+   "hi": 155.513,
+   "p95": 156.646
+  },
+  {
+   "set": "TREC-COVID",
+   "n": 171332,
+   "dim": 1024,
+   "method": "FAISS flat, 1 thread",
+   "median_ms": 76.435,
+   "lo": 67.499,
+   "hi": 118.593,
+   "p95": 86.719
+  },
+  {
+   "set": "TREC-COVID",
+   "n": 171332,
+   "dim": 1024,
+   "method": "FAISS flat, 4 threads",
+   "median_ms": 48.82,
+   "lo": 39.108,
+   "hi": 80.011,
+   "p95": 69.421
+  },
+  {
+   "set": "TREC-COVID",
+   "n": 171332,
+   "dim": 1024,
+   "method": "HNSW efS=64, 1 thread",
+   "median_ms": 0.665,
+   "lo": 0.422,
+   "hi": 0.716,
+   "p95": 0.952,
+   "build_s": null
+  },
+  {
+   "set": "TREC-COVID",
+   "n": 171332,
+   "dim": 1024,
+   "method": "HNSW efS=512, 1 thread",
+   "median_ms": 3.043,
+   "lo": 2.703,
+   "hi": 3.794,
+   "p95": 4.14,
+   "build_s": null
+  },
+  {
+   "set": "synthetic",
+   "n": 1000000,
+   "dim": 384,
+   "method": "library exact (NumPy float64, 1 thread)",
+   "median_ms": 347.416,
+   "lo": 256.699,
+   "hi": 365.069,
+   "p95": 365.296
+  },
+  {
+   "set": "synthetic",
+   "n": 1000000,
+   "dim": 384,
+   "method": "FAISS flat, 1 thread",
+   "median_ms": 142.142,
+   "lo": 130.524,
+   "hi": 186.946,
+   "p95": 161.087
+  },
+  {
+   "set": "synthetic",
+   "n": 1000000,
+   "dim": 384,
+   "method": "FAISS flat, 4 threads",
+   "median_ms": 102.473,
+   "lo": 93.357,
+   "hi": 135.758,
+   "p95": 113.059
+  }
+ ],
+ "faiss": "1.16.1"
+}
